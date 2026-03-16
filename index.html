@@ -2,310 +2,205 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cotizaciones">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#f5f3ee">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232a5cff'/%3E%3Ctext x='90' y='115' font-size='90' text-anchor='middle' fill='white' font-family='system-ui'%3E%E2%82%A1%3C/text%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cotizaciones · Fabián</title>
-
 <style>
-  :root {
-    --bg: #f5f3ee;
-    --surface: #ffffff;
-    --surface2: #f0ede6;
-    --border: #e0dbd0;
-    --border2: #c8c2b4;
-    --text: #1a1814;
-    --text2: #6b6459;
-    --text3: #a09890;
-    --blue: #2a5cff;
-    --blue-light: #eef1ff;
-    --blue-text: #1a3db0;
-    --green: #2d7a4f;
-    --green-light: #edf7f2;
-    --amber: #b05c1a;
-    --amber-light: #fdf3e8;
-    --red: #c0392b;
-    --purple: #6b3fa0;
-    --purple-light: #f3eeff;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 2rem 1rem 4rem;
-  }
-
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: 2.5rem;
-    padding-bottom: 1rem;
-    border-bottom: 1.5px solid var(--border2);
-  }
-
-  .brand { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; }
-  .brand span { color: var(--blue); }
-  .subtitle { font-size: 13px; color: var(--text3); font-family: ui-monospace, 'SF Mono', monospace; }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .card-title {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: 12px;
-  }
-
-  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
-
-  .chip {
-    padding: 6px 14px;
-    border: 1px solid var(--border2);
-    border-radius: 99px;
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--text2);
-    background: var(--surface);
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .chip:hover { border-color: var(--blue); color: var(--text); }
-  .chip.active { background: var(--blue-light); border-color: var(--blue); color: var(--blue-text); font-weight: 500; }
-  .chip.active-green { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 500; }
-  .chip.active-amber { background: var(--amber-light); border-color: var(--amber); color: var(--amber); font-weight: 500; }
-
-  .badge {
-    font-size: 10px;
-    padding: 1px 7px;
-    border-radius: 99px;
-    font-family: ui-monospace, 'SF Mono', monospace;
-    font-weight: 500;
-  }
-  .badge-amber { background: var(--amber-light); color: var(--amber); }
-  .badge-green { background: var(--green-light); color: var(--green); }
-  .badge-purple { background: var(--purple-light); color: var(--purple); }
-  .badge-blue { background: var(--blue-light); color: var(--blue-text); }
-
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 8px;
-  }
-
-  @media (max-width: 480px) {
-    .service-grid { grid-template-columns: repeat(2, 1fr); }
-    .svc-card-name { font-size: 12px; }
-    .svc-card-price { font-size: 11px; }
-    .extra-row { flex-wrap: wrap; }
-    .extra-desc { min-width: 100%; }
-    .extra-amount { width: 100%; }
-    .extra-add-btn { width: 100%; text-align: center; }
-    .container { padding: 1.5rem 0.75rem 3rem; }
-  }
-
-  .svc-card {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    background: var(--surface);
-  }
-  .svc-card:hover { border-color: var(--blue); }
-  .svc-card.selected { border-color: var(--blue); background: var(--blue-light); }
-  .svc-card-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
-  .svc-card-price { font-size: 12px; color: var(--text3); font-family: ui-monospace, 'SF Mono', monospace; }
-  .svc-card.selected .svc-card-price { color: var(--blue-text); }
-
-  .add-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-
-  input[type="number"], input[type="text"], textarea {
-    padding: 8px 12px;
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--surface);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.15s;
-  }
-  input[type="number"]:focus, input[type="text"]:focus, textarea:focus { border-color: var(--blue); }
-
-  .qty-input { width: 70px; text-align: center; }
-  .cotiz-input { width: 90px; }
-
-  .btn {
-    padding: 8px 16px;
-    border: 1px solid var(--border2);
-    border-radius: 8px;
-    font-size: 13px;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-weight: 500;
-    background: var(--surface);
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .btn:hover { background: var(--surface2); }
-  .btn:disabled { opacity: 0.35; cursor: default; }
-  .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .btn-blue:hover { opacity: 0.88; background: var(--blue); }
-
-  .note { font-size: 12px; color: var(--text3); margin-top: 6px; }
-  .field-label { font-size: 13px; color: var(--text2); margin-bottom: 5px; display: block; }
-
-  .text-input-full { width: 100%; margin-bottom: 10px; }
-  textarea.text-input-full { min-height: 80px; resize: vertical; }
-
-  .extra-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .extra-desc { flex: 1; }
-  .extra-amount { width: 110px; text-align: right; }
-
-  .cart-block {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-  }
-
-  .cart-empty { font-size: 14px; color: var(--text3); text-align: center; padding: 1.5rem 0; font-family: ui-monospace, 'SF Mono', monospace; }
-
-  .cart-item {
-    display: flex;
-    align-items: center;
-    padding: 7px 0;
-    border-bottom: 1px solid var(--border);
-    gap: 8px;
-  }
-  .cart-item:last-of-type { border-bottom: none; }
-
-  .cart-item-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    border-bottom: 1px dashed var(--border2);
-    border-radius: 0;
-    font-size: 13px;
-    color: var(--text);
-    padding: 2px 0;
-    outline: none;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    min-width: 0;
-  }
-  .cart-item-input:focus { border-bottom-color: var(--blue); }
-  .cart-item-input.extra-style { font-style: italic; color: var(--text2); }
-
-  .cart-item-price {
-    font-size: 13px;
-    font-weight: 500;
-    font-family: ui-monospace, 'SF Mono', monospace;
-    color: var(--text);
-    white-space: nowrap;
-  }
-  .cart-item-price.range { font-size: 11px; color: var(--text3); }
-
-  .remove-btn {
-    background: none;
-    border: none;
-    color: var(--text3);
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 1;
-    padding: 0 2px;
-    transition: color 0.1s;
-    flex-shrink: 0;
-  }
-  .remove-btn:hover { color: var(--red); }
-
-  .mods-note { font-size: 11px; color: var(--text3); margin-top: 4px; font-family: ui-monospace, 'SF Mono', monospace; }
-
-  .totals-block {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border2);
-  }
-  .totals-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    padding: 3px 0;
-    color: var(--text2);
-    font-family: ui-monospace, 'SF Mono', monospace;
-  }
-  .totals-row.grand {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1.5px solid var(--text);
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  }
-  .totals-row.grand span:first-child { font-size: 14px; font-weight: 500; align-self: flex-end; }
-
-  .hint { font-size: 11px; color: var(--text3); margin-bottom: 8px; font-family: ui-monospace, 'SF Mono', monospace; }
-
-  .copy-btn {
-    width: 100%;
-    padding: 11px;
-    margin-top: 10px;
-    background: var(--surface);
-    border: 1px dashed var(--border2);
-    border-radius: 8px;
-    font-size: 13px;
-    font-family: ui-monospace, 'SF Mono', monospace;
-    color: var(--text2);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .copy-btn:hover { border-color: var(--blue); color: var(--blue-text); background: var(--blue-light); }
-
-  .section-divider {
-    height: 1px;
-    background: var(--border);
-    margin: 0.5rem 0 1rem;
-  }
+:root {
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface2: #eeebe3;
+  --border: #e0dbd0;
+  --border2: #c8c2b4;
+  --text: #1a1814;
+  --text2: #6b6459;
+  --text3: #a09890;
+  --blue: #2a5cff;
+  --blue-light: #eef1ff;
+  --blue-text: #1a3db0;
+  --green: #2d7a4f;
+  --green-light: #edf7f2;
+  --amber: #b05c1a;
+  --amber-light: #fdf3e8;
+  --red: #c0392b;
+  --purple: #6b3fa0;
+  --purple-light: #f3eeff;
+  --radius: 10px;
+  --font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'Courier New', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--bg); }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top, 12px) 0 env(safe-area-inset-bottom, 20px);
+}
+.app-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--border2);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+.brand span { color: var(--blue); }
+.subtitle { font-size: 12px; color: var(--text3); font-family: var(--mono); }
+.container { padding: 12px 16px 40px; max-width: 600px; margin: 0 auto; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--border2);
+  border-radius: 99px;
+  font-size: 14px;
+  font-family: var(--font);
+  color: var(--text2);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  -webkit-appearance: none;
+}
+.chip.active { background: var(--blue-light); border-color: var(--blue); color: var(--blue-text); font-weight: 600; }
+.chip.active-amber { background: var(--amber-light); border-color: var(--amber); color: var(--amber); font-weight: 600; }
+.chip.active-green { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 600; }
+.badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 99px;
+  font-family: var(--mono); font-weight: 600;
+}
+.badge-amber { background: var(--amber-light); color: var(--amber); }
+.badge-green { background: var(--green-light); color: var(--green); }
+.badge-purple { background: var(--purple-light); color: var(--purple); }
+.badge-blue { background: var(--blue-light); color: var(--blue-text); }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 480px) { .service-grid { grid-template-columns: repeat(3, 1fr); } }
+.svc-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 11px;
+  cursor: pointer;
+  background: var(--surface);
+  transition: border-color 0.12s;
+}
+.svc-card.selected { border-color: var(--blue); background: var(--blue-light); }
+.svc-card-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 3px; line-height: 1.3; }
+.svc-card-price { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+.svc-card.selected .svc-card-price { color: var(--blue-text); }
+.add-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+input[type="number"], input[type="text"], textarea {
+  padding: 9px 12px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input:focus, textarea:focus { border-color: var(--blue); }
+.qty-input { width: 72px; text-align: center; }
+.cotiz-input { width: 96px; }
+.btn {
+  padding: 9px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font);
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+.btn:disabled { opacity: 0.35; }
+.note { font-size: 12px; color: var(--text3); margin-top: 6px; }
+.extra-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.extra-desc { flex: 1; min-width: 140px; }
+.extra-amount { width: 110px; text-align: right; }
+.cart-block {
+  background: var(--surface2);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.cart-empty { font-size: 14px; color: var(--text3); text-align: center; padding: 16px 0; font-family: var(--mono); }
+.cart-item { display: flex; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); gap: 6px; }
+.cart-item:last-of-type { border-bottom: none; }
+.cart-item-input {
+  flex: 1; min-width: 0;
+  background: transparent; border: none;
+  border-bottom: 1px dashed var(--border2);
+  border-radius: 0;
+  font-size: 13px; color: var(--text);
+  padding: 2px 0; outline: none;
+  font-family: var(--font);
+}
+.cart-item-input:focus { border-bottom-color: var(--blue); }
+.cart-item-input.extra-style { font-style: italic; color: var(--text2); }
+.cart-item-price { font-size: 13px; font-weight: 600; font-family: var(--mono); color: var(--text); white-space: nowrap; }
+.cart-item-price.range { font-size: 11px; color: var(--text3); }
+.remove-btn { background: none; border: none; color: var(--text3); cursor: pointer; font-size: 20px; padding: 0 2px; line-height: 1; flex-shrink: 0; }
+.mods-note { font-size: 11px; color: var(--text3); margin-top: 4px; font-family: var(--mono); }
+.totals-block { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border2); }
+.totals-row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; color: var(--text2); font-family: var(--mono); }
+.totals-row.grand { margin-top: 8px; padding-top: 8px; border-top: 1.5px solid var(--text); font-size: 20px; font-weight: 700; color: var(--text); font-family: var(--font); }
+.totals-row.grand span:first-child { font-size: 14px; font-weight: 600; align-self: flex-end; }
+.hint { font-size: 11px; color: var(--text3); margin-bottom: 8px; font-family: var(--mono); }
+.copy-btn {
+  width: 100%; padding: 13px;
+  margin-top: 10px;
+  background: var(--blue);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: var(--font);
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  letter-spacing: -0.2px;
+}
+.copy-btn:active { opacity: 0.85; }
 </style>
-<link rel="manifest" href="manifest.json">
 </head>
 <body>
-<div class="container">
 
-  <header>
-    <div class="brand">Fabián <span>Retana</span></div>
-    <div class="subtitle">calculadora de cotizaciones</div>
-  </header>
+<div class="app-header">
+  <div class="brand">Fabián <span>Retana</span></div>
+  <div class="subtitle">cotizaciones</div>
+</div>
+
+<div class="container">
 
   <div class="card">
     <div class="card-title">Tipo de cliente</div>
     <div class="chip-row">
-      <button class="chip active" onclick="setCliente(this, 0)" data-val="0">Particular</button>
-      <button class="chip" onclick="setCliente(this, 0.20)" data-val="0.20">Pyme <span class="badge badge-green">+20%</span></button>
-      <button class="chip" onclick="setCliente(this, 0.40)" data-val="0.40">Agencia / empresa <span class="badge badge-purple">+40%</span></button>
+      <button class="chip active" onclick="setCliente(this,0)" data-val="0">Particular</button>
+      <button class="chip" onclick="setCliente(this,0.20)" data-val="0.20">Pyme <span class="badge badge-green">+20%</span></button>
+      <button class="chip" onclick="setCliente(this,0.40)" data-val="0.40">Agencia <span class="badge badge-purple">+40%</span></button>
     </div>
   </div>
 
@@ -315,32 +210,32 @@
       <button class="chip" id="btnUrgencia" onclick="toggleMod('urgencia')">Urgencia <span class="badge badge-amber">×1.5</span></button>
       <button class="chip" id="btnIva" onclick="toggleMod('iva')">IVA 13% <span class="badge badge-green">+13%</span></button>
     </div>
-    <p class="note">Urgencia se aplica primero · IVA se calcula al final</p>
+    <p class="note">Urgencia primero · IVA al final</p>
   </div>
 
   <div class="card">
     <div class="card-title">Agregar servicio</div>
     <div class="service-grid" id="serviceGrid"></div>
-    <div class="add-row" style="margin-top:12px;">
-      <span id="qtyLabel" style="display:none;font-size:13px;color:var(--text2)">Horas:</span>
+    <div class="add-row">
+      <span id="qtyLabel" style="display:none;font-size:13px;color:var(--text2)"></span>
       <input type="number" class="qty-input" id="qtyInput" value="1" min="1" style="display:none">
-      <button class="btn" id="addBtn" onclick="agregarItem()" disabled>+ Agregar al resumen</button>
+      <button class="btn" id="addBtn" onclick="agregarItem()" disabled>+ Agregar</button>
     </div>
   </div>
 
   <div class="card">
     <div class="card-title">Cargo extra</div>
     <div class="extra-row">
-      <input type="text" class="extra-desc" id="extraDesc" placeholder="Descripción (ej: Traslado zona alejada)">
+      <input type="text" class="extra-desc" id="extraDesc" placeholder="Descripción">
       <input type="number" class="extra-amount" id="extraAmount" placeholder="Monto" min="0">
       <button class="btn" onclick="agregarExtra()">+ Agregar</button>
     </div>
-    <p class="note">Monto fijo · suma antes del IVA · sin modificadores</p>
+    <p class="note">Monto fijo · sin modificadores · antes del IVA</p>
   </div>
 
   <div class="card">
-    <div class="card-title">Resumen de cotización</div>
-    <p class="hint">→ haz clic en cualquier descripción para editarla</p>
+    <div class="card-title">Resumen</div>
+    <p class="hint">→ toca una descripción para editarla</p>
     <div class="cart-block" id="cart">
       <div class="cart-empty">— sin servicios aún —</div>
     </div>
@@ -348,236 +243,217 @@
 
   <div class="card">
     <div class="card-title">Copiar cotización</div>
-    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
-      <label class="field-label" style="margin:0">N° cotización:</label>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap;">
+      <label style="font-size:13px;color:var(--text2)">N° cotización:</label>
       <input type="text" class="cotiz-input" id="numCotiz" placeholder="#176">
     </div>
-    <button class="copy-btn" onclick="copiarTexto()" id="copyBtn">Copiar resumen al portapapeles ↗</button>
+    <button class="copy-btn" onclick="copiarTexto()" id="copyBtn">Copiar al portapapeles</button>
   </div>
 
 </div>
 
 <script>
-const servicios = [
-  { id: 'post', nombre: 'Diseño de post', base: 10000, tipo: 'fijo' },
-  { id: 'carrusel', nombre: 'Carrusel simple (máx 6)', base: 25000, tipo: 'fijo' },
-  { id: 'video_simple', nombre: 'Edición video (máx 1 min)', base: 15000, tipo: 'fijo' },
-  { id: 'grabacion', nombre: 'Grabación de video', base: 25000, tipo: 'hora' },
-  { id: 'fotografia', nombre: 'Sesión fotográfica (20 fotos)', base: 30000, tipo: 'fijo' },
-  { id: 'por_hora', nombre: 'Trabajo por hora', base: 11000, tipo: 'hora', tag: true },
-  { id: 'landing', nombre: 'Landing page', tipo: 'rango', min: 60000, max: 100000 },
-  { id: 'sitio', nombre: 'Sitio web completo', tipo: 'rango', min: 150000, max: 250000 },
-  { id: 'mant_basico', nombre: 'Mantenimiento web básico', base: 25000, tipo: 'mensual' },
-  { id: 'mant_completo', nombre: 'Mantenimiento web completo', base: 50000, tipo: 'mensual' },
+const SERVICIOS = [
+  {id:'post', nombre:'Diseño de post', base:10000, tipo:'fijo'},
+  {id:'carrusel', nombre:'Carrusel simple (máx 6)', base:25000, tipo:'fijo'},
+  {id:'video_simple', nombre:'Edición video (máx 1 min)', base:15000, tipo:'fijo'},
+  {id:'grabacion', nombre:'Grabación de video', base:25000, tipo:'hora'},
+  {id:'fotografia', nombre:'Sesión fotográfica (20 fotos)', base:30000, tipo:'fijo'},
+  {id:'por_hora', nombre:'Trabajo por hora', base:11000, tipo:'hora', tag:true},
+  {id:'landing', nombre:'Landing page', tipo:'rango', min:60000, max:100000},
+  {id:'sitio', nombre:'Sitio web completo', tipo:'rango', min:150000, max:250000},
+  {id:'mant_basico', nombre:'Mantenimiento básico', base:25000, tipo:'mensual'},
+  {id:'mant_completo', nombre:'Mantenimiento completo', base:50000, tipo:'mensual'},
 ];
 
-let selectedId = null, clienteMod = 0;
-let mods = { urgencia: false, iva: false };
-let items = [], extras = [], nextId = 1;
-let subtotalMin = 0, subtotalMax = 0, grandTotalMin = 0, grandTotalMax = 0, hasRange = false;
+let selId=null, clienteMod=0;
+let mods={urgencia:false,iva:false};
+let items=[], extras=[], uid=1;
+let subtMin=0,subtMax=0,grandMin=0,grandMax=0,hasRange=false;
 
-function fmt(n) { return '₡' + Math.round(n).toLocaleString('es-CR'); }
+function fmt(n){return '₡'+Math.round(n).toLocaleString('es-CR');}
 
-function renderGrid() {
-  document.getElementById('serviceGrid').innerHTML = servicios.map(s => {
-    let p = s.tipo === 'fijo' ? fmt(s.base) : s.tipo === 'hora' ? fmt(s.base) + '/h' : s.tipo === 'rango' ? fmt(s.min) + ' – ' + fmt(s.max) : fmt(s.base) + '/mes';
-    return `<div class="svc-card" id="card-${s.id}" onclick="selectService('${s.id}')">
-      <div class="svc-card-name">${s.nombre}${s.tag ? ' <span class="badge badge-blue">por hora</span>' : ''}</div>
+function renderGrid(){
+  document.getElementById('serviceGrid').innerHTML=SERVICIOS.map(s=>{
+    let p=s.tipo==='fijo'?fmt(s.base):s.tipo==='hora'?fmt(s.base)+'/h':s.tipo==='rango'?fmt(s.min)+' – '+fmt(s.max):fmt(s.base)+'/mes';
+    return `<div class="svc-card" id="card-${s.id}" onclick="selectSvc('${s.id}')">
+      <div class="svc-card-name">${s.nombre}${s.tag?' <span class="badge badge-blue">hora</span>':''}</div>
       <div class="svc-card-price">${p}</div>
     </div>`;
   }).join('');
 }
 
-function selectService(id) {
-  selectedId = id;
-  document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('selected'));
-  document.getElementById('card-' + id).classList.add('selected');
-  const s = servicios.find(x => x.id === id);
-  const ql = document.getElementById('qtyLabel'), qi = document.getElementById('qtyInput');
-  if (s.tipo === 'hora') { ql.style.display = 'inline'; ql.textContent = 'Horas:'; qi.style.display = 'inline'; qi.value = 1; }
-  else if (s.tipo === 'mensual') { ql.style.display = 'inline'; ql.textContent = 'Meses:'; qi.style.display = 'inline'; qi.value = 1; }
-  else { ql.style.display = 'none'; qi.style.display = 'none'; }
-  document.getElementById('addBtn').disabled = false;
+function selectSvc(id){
+  selId=id;
+  document.querySelectorAll('.svc-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('card-'+id).classList.add('selected');
+  const s=SERVICIOS.find(x=>x.id===id);
+  const ql=document.getElementById('qtyLabel'),qi=document.getElementById('qtyInput');
+  if(s.tipo==='hora'){ql.style.display='inline';ql.textContent='Horas:';qi.style.display='inline';qi.value=1;}
+  else if(s.tipo==='mensual'){ql.style.display='inline';ql.textContent='Meses:';qi.style.display='inline';qi.value=1;}
+  else{ql.style.display='none';qi.style.display='none';}
+  document.getElementById('addBtn').disabled=false;
 }
 
-function setCliente(btn, val) {
-  clienteMod = val;
-  document.querySelectorAll('.chip[data-val]').forEach(b => b.classList.remove('active'));
+function setCliente(btn,val){
+  clienteMod=val;
+  document.querySelectorAll('.chip[data-val]').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  recalc(); renderTotals();
+  recalc();renderTotals();
 }
 
-function toggleMod(key) {
-  mods[key] = !mods[key];
-  const btn = document.getElementById('btn' + key.charAt(0).toUpperCase() + key.slice(1));
-  btn.classList.toggle(key === 'urgencia' ? 'active-amber' : 'active-green', mods[key]);
-  btn.classList.toggle('active', false);
-  recalc(); renderTotals();
+function toggleMod(key){
+  mods[key]=!mods[key];
+  const btn=document.getElementById('btn'+key.charAt(0).toUpperCase()+key.slice(1));
+  btn.className='chip'+(mods[key]?(key==='urgencia'?' active-amber':' active-green'):'');
+  recalc();renderTotals();
 }
 
-function agregarItem() {
-  if (!selectedId) return;
-  const s = servicios.find(x => x.id === selectedId);
-  const qty = parseInt(document.getElementById('qtyInput').value) || 1;
-  let label = s.nombre;
-  if (s.tipo === 'hora') label += ` (${qty}h)`;
-  if (s.tipo === 'mensual') label += ` (${qty} mes${qty > 1 ? 'es' : ''})`;
-  items.push({ uid: nextId++, label, tipo: s.tipo, base: s.base, min: s.min, max: s.max, qty });
+function agregarItem(){
+  if(!selId)return;
+  const s=SERVICIOS.find(x=>x.id===selId);
+  const qty=parseInt(document.getElementById('qtyInput').value)||1;
+  let label=s.nombre;
+  if(s.tipo==='hora')label+=` (${qty}h)`;
+  if(s.tipo==='mensual')label+=` (${qty} mes${qty>1?'es':''})`;
+  items.push({uid:uid++,label,tipo:s.tipo,base:s.base,min:s.min,max:s.max,qty});
   renderCart();
 }
 
-function agregarExtra() {
-  const desc = document.getElementById('extraDesc').value.trim();
-  const amount = parseFloat(document.getElementById('extraAmount').value) || 0;
-  if (!desc || amount <= 0) return;
-  extras.push({ uid: nextId++, label: desc, amount });
-  document.getElementById('extraDesc').value = '';
-  document.getElementById('extraAmount').value = '';
+function agregarExtra(){
+  const desc=document.getElementById('extraDesc').value.trim();
+  const amount=parseFloat(document.getElementById('extraAmount').value)||0;
+  if(!desc||amount<=0)return;
+  extras.push({uid:uid++,label:desc,amount});
+  document.getElementById('extraDesc').value='';
+  document.getElementById('extraAmount').value='';
   renderCart();
 }
 
-function eliminarItem(uid) { items = items.filter(i => i.uid !== uid); renderCart(); }
-function eliminarExtra(uid) { extras = extras.filter(e => e.uid !== uid); renderCart(); }
-function updateLabel(uid, val, isExtra) {
-  if (isExtra) { const e = extras.find(x => x.uid === uid); if (e) e.label = val; }
-  else { const i = items.find(x => x.uid === uid); if (i) i.label = val; }
+function elimItem(u){items=items.filter(i=>i.uid!==u);renderCart();}
+function elimExtra(u){extras=extras.filter(e=>e.uid!==u);renderCart();}
+function updLabel(u,v,isExtra){
+  if(isExtra){const e=extras.find(x=>x.uid===u);if(e)e.label=v;}
+  else{const i=items.find(x=>x.uid===u);if(i)i.label=v;}
 }
 
-function calcBase(item) {
-  if (item.tipo === 'hora' || item.tipo === 'mensual') return item.base * item.qty;
-  return item.tipo === 'fijo' ? item.base : 0;
+function calcBase(item){
+  if(item.tipo==='hora'||item.tipo==='mensual')return item.base*item.qty;
+  return item.tipo==='fijo'?item.base:0;
 }
 
-function recalc() {
-  hasRange = false;
-  let fijo = 0, rMin = 0, rMax = 0;
-  items.forEach(item => {
-    if (item.tipo === 'rango') { hasRange = true; rMin += item.min * (1 + clienteMod); rMax += item.max * (1 + clienteMod); }
-    else fijo += calcBase(item) * (1 + clienteMod);
+function recalc(){
+  hasRange=false;
+  let fijo=0,rMin=0,rMax=0;
+  items.forEach(item=>{
+    if(item.tipo==='rango'){hasRange=true;rMin+=item.min*(1+clienteMod);rMax+=item.max*(1+clienteMod);}
+    else fijo+=calcBase(item)*(1+clienteMod);
   });
-  const extraSum = extras.reduce((a, e) => a + e.amount, 0);
-  subtotalMin = (fijo + rMin) * (mods.urgencia ? 1.5 : 1) + extraSum;
-  subtotalMax = (fijo + rMax) * (mods.urgencia ? 1.5 : 1) + extraSum;
-  grandTotalMin = subtotalMin * (mods.iva ? 1.13 : 1);
-  grandTotalMax = subtotalMax * (mods.iva ? 1.13 : 1);
+  const extraSum=extras.reduce((a,e)=>a+e.amount,0);
+  subtMin=(fijo+rMin)*(mods.urgencia?1.5:1)+extraSum;
+  subtMax=(fijo+rMax)*(mods.urgencia?1.5:1)+extraSum;
+  grandMin=subtMin*(mods.iva?1.13:1);
+  grandMax=subtMax*(mods.iva?1.13:1);
 }
 
-function renderTotals() {
-  const el = document.getElementById('totalsBlock');
-  if (!el) return;
-  const ivaMin = subtotalMin * 0.13, ivaMax = subtotalMax * 0.13;
-  let h = '';
-  if (hasRange) {
-    h += `<div class="totals-row"><span>Subtotal</span><span>${fmt(subtotalMin)} – ${fmt(subtotalMax)}</span></div>`;
-    if (mods.iva) h += `<div class="totals-row"><span>IVA (13%)</span><span>${fmt(ivaMin)} – ${fmt(ivaMax)}</span></div>`;
-    h += `<div class="totals-row grand"><span>Total estimado</span><span>${fmt(grandTotalMin)} – ${fmt(grandTotalMax)}</span></div>`;
-  } else {
-    h += `<div class="totals-row"><span>Subtotal</span><span>${fmt(subtotalMin)}</span></div>`;
-    if (mods.iva) h += `<div class="totals-row"><span>IVA (13%)</span><span>${fmt(ivaMin)}</span></div>`;
-    h += `<div class="totals-row grand"><span>Total</span><span>${fmt(grandTotalMin)}</span></div>`;
+function renderTotals(){
+  const el=document.getElementById('totalsBlock');
+  if(!el)return;
+  const ivaMin=subtMin*0.13,ivaMax=subtMax*0.13;
+  let h='';
+  if(hasRange){
+    h+=`<div class="totals-row"><span>Subtotal</span><span>${fmt(subtMin)} – ${fmt(subtMax)}</span></div>`;
+    if(mods.iva)h+=`<div class="totals-row"><span>IVA (13%)</span><span>${fmt(ivaMin)} – ${fmt(ivaMax)}</span></div>`;
+    h+=`<div class="totals-row grand"><span>Total est.</span><span>${fmt(grandMin)} – ${fmt(grandMax)}</span></div>`;
+  }else{
+    h+=`<div class="totals-row"><span>Subtotal</span><span>${fmt(subtMin)}</span></div>`;
+    if(mods.iva)h+=`<div class="totals-row"><span>IVA (13%)</span><span>${fmt(subtMin*0.13)}</span></div>`;
+    h+=`<div class="totals-row grand"><span>Total</span><span>${fmt(grandMin)}</span></div>`;
   }
-  el.innerHTML = h;
+  el.innerHTML=h;
 }
 
-function renderCart() {
-  const cart = document.getElementById('cart');
-  if (items.length === 0 && extras.length === 0) { cart.innerHTML = '<div class="cart-empty">— sin servicios aún —</div>'; return; }
+function renderCart(){
+  const cart=document.getElementById('cart');
+  if(items.length===0&&extras.length===0){cart.innerHTML='<div class="cart-empty">— sin servicios aún —</div>';return;}
   recalc();
-  let h = items.map(item => {
-    const priceStr = item.tipo === 'rango'
-      ? `<span class="cart-item-price range">${fmt(item.min * (1 + clienteMod))} – ${fmt(item.max * (1 + clienteMod))}</span>`
-      : `<span class="cart-item-price">${fmt(calcBase(item) * (1 + clienteMod))}</span>`;
+  let h=items.map(item=>{
+    const priceStr=item.tipo==='rango'
+      ?`<span class="cart-item-price range">${fmt(item.min*(1+clienteMod))} – ${fmt(item.max*(1+clienteMod))}</span>`
+      :`<span class="cart-item-price">${fmt(calcBase(item)*(1+clienteMod))}</span>`;
+    const safeLabel=item.label.replace(/"/g,'&quot;');
     return `<div class="cart-item">
-      <input class="cart-item-input" type="text" value="${item.label.replace(/"/g,'&quot;')}" oninput="updateLabel(${item.uid}, this.value, false)">
+      <input class="cart-item-input" type="text" value="${safeLabel}" oninput="updLabel(${item.uid},this.value,false)">
       ${priceStr}
-      <button class="remove-btn" onclick="eliminarItem(${item.uid})">×</button>
+      <button class="remove-btn" onclick="elimItem(${item.uid})">×</button>
     </div>`;
   }).join('');
-  h += extras.map(e => `<div class="cart-item">
-    <input class="cart-item-input extra-style" type="text" value="${e.label.replace(/"/g,'&quot;')}" oninput="updateLabel(${e.uid}, this.value, true)">
-    <span class="cart-item-price">${fmt(e.amount)}</span>
-    <button class="remove-btn" onclick="eliminarExtra(${e.uid})">×</button>
-  </div>`).join('');
-  const clienteLabel = clienteMod === 0 ? '' : clienteMod === 0.20 ? 'Pyme +20%' : 'Agencia +40%';
-  const urgLabel = mods.urgencia ? 'Urgencia ×1.5' : '';
-  const modStr = [clienteLabel, urgLabel].filter(Boolean).join(' · ');
-  if (modStr) h += `<p class="mods-note">· ${modStr}</p>`;
-  h += `<div class="totals-block" id="totalsBlock"></div>`;
-  cart.innerHTML = h;
+  h+=extras.map(e=>{
+    const safeLabel=e.label.replace(/"/g,'&quot;');
+    return `<div class="cart-item">
+      <input class="cart-item-input extra-style" type="text" value="${safeLabel}" oninput="updLabel(${e.uid},this.value,true)">
+      <span class="cart-item-price">${fmt(e.amount)}</span>
+      <button class="remove-btn" onclick="elimExtra(${e.uid})">×</button>
+    </div>`;
+  }).join('');
+  const cL=clienteMod===0?'':clienteMod===0.20?' · Pyme +20%':' · Agencia +40%';
+  const uL=mods.urgencia?' · Urgencia ×1.5':'';
+  if(clienteMod>0||mods.urgencia)h+=`<p class="mods-note">${cL}${uL}</p>`;
+  h+=`<div class="totals-block" id="totalsBlock"></div>`;
+  cart.innerHTML=h;
   renderTotals();
 }
 
-function mostrarCopiado() {
-  const btn = document.getElementById('copyBtn');
-  btn.textContent = '¡Copiado!';
-  setTimeout(() => btn.textContent = 'Copiar resumen al portapapeles ↗', 2000);
-}
-
-function copiarTexto() {
-  if (items.length === 0 && extras.length === 0) return;
-  const num = document.getElementById('numCotiz').value.trim() || '???';
-  const clienteLabel = clienteMod === 0 ? 'Particular' : clienteMod === 0.20 ? 'Pyme' : 'Agencia / empresa';
-  const fecha = new Date().toLocaleDateString('es-CR', {day:'numeric', month:'long', year:'numeric'});
-  const sep  = '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
-  const sep2 = '──────────────────────────────';
-
-  let txt = '';
-  txt += `📋 *COTIZACIÓN #${num}*\n`;
-  txt += `${sep}\n`;
-  txt += `📅 Fecha: ${fecha}\n`;
-  txt += `👤 Cliente: ${clienteLabel}\n`;
-  if (mods.urgencia) txt += `⚡ Servicio urgente\n`;
-  txt += `\n`;
-
-  txt += `*SERVICIOS*\n`;
-  txt += `${sep2}\n`;
-  items.forEach(item => {
-    const p = item.tipo === 'rango'
-      ? `${fmt(item.min*(1+clienteMod))} – ${fmt(item.max*(1+clienteMod))}`
-      : fmt(calcBase(item)*(1+clienteMod));
-    txt += `▸ ${item.label}\n   ${p}\n`;
+function copiarTexto(){
+  if(items.length===0&&extras.length===0)return;
+  const num=document.getElementById('numCotiz').value.trim()||'???';
+  const cL=clienteMod===0?'Particular':clienteMod===0.20?'Pyme':'Agencia / empresa';
+  const fecha=new Date().toLocaleDateString('es-CR',{day:'numeric',month:'long',year:'numeric'});
+  const sep='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  const sep2='──────────────────────────────';
+  let txt=`📋 *COTIZACIÓN #${num}*\n${sep}\n`;
+  txt+=`📅 ${fecha}\n👤 Cliente: ${cL}\n`;
+  if(mods.urgencia)txt+=`⚡ Servicio urgente\n`;
+  txt+=`\n*SERVICIOS*\n${sep2}\n`;
+  items.forEach(item=>{
+    const p=item.tipo==='rango'?`${fmt(item.min*(1+clienteMod))} – ${fmt(item.max*(1+clienteMod))}`:fmt(calcBase(item)*(1+clienteMod));
+    txt+=`▸ ${item.label}\n   ${p}\n`;
   });
-
-  if (extras.length > 0) {
-    txt += `\n*CARGOS ADICIONALES*\n`;
-    txt += `${sep2}\n`;
-    extras.forEach(e => {
-      txt += `▸ ${e.label}\n   ${fmt(e.amount)}\n`;
-    });
+  if(extras.length>0){
+    txt+=`\n*CARGOS ADICIONALES*\n${sep2}\n`;
+    extras.forEach(e=>{txt+=`▸ ${e.label}\n   ${fmt(e.amount)}\n`;});
   }
-
-  txt += `\n${sep}\n`;
-  if (hasRange) {
-    txt += `Subtotal:    ${fmt(subtotalMin)} – ${fmt(subtotalMax)}\n`;
-    if (mods.iva) txt += `IVA (13%):   ${fmt(subtotalMin*0.13)} – ${fmt(subtotalMax*0.13)}\n`;
-    txt += `${sep}\n`;
-    txt += `💰 *TOTAL: ${fmt(grandTotalMin)} – ${fmt(grandTotalMax)}*\n`;
-  } else {
-    txt += `Subtotal:    ${fmt(subtotalMin)}\n`;
-    if (mods.iva) txt += `IVA (13%):   ${fmt(subtotalMin*0.13)}\n`;
-    txt += `${sep}\n`;
-    txt += `💰 *TOTAL: ${fmt(grandTotalMin)}*\n`;
+  txt+=`\n${sep}\n`;
+  if(hasRange){
+    txt+=`Subtotal:    ${fmt(subtMin)} – ${fmt(subtMax)}\n`;
+    if(mods.iva)txt+=`IVA (13%):   ${fmt(subtMin*0.13)} – ${fmt(subtMax*0.13)}\n`;
+    txt+=`${sep}\n💰 *TOTAL: ${fmt(grandMin)} – ${fmt(grandMax)}*\n`;
+  }else{
+    txt+=`Subtotal:    ${fmt(subtMin)}\n`;
+    if(mods.iva)txt+=`IVA (13%):   ${fmt(subtMin*0.13)}\n`;
+    txt+=`${sep}\n💰 *TOTAL: ${fmt(grandMin)}*\n`;
   }
-  txt += `${sep}\n\n`;
-  txt += `✅ Incluye 1–2 rondas de ajustes sin costo adicional.\n`;
-  txt += `💳 Forma de pago: 50% anticipo · 50% contra entrega.\n`;
-  txt += `📆 Cotización válida por 30 días.\n\n`;
-  txt += `${sep2}\n`;
-  txt += `Fabián Retana\n`;
-  txt += `📞 +506 8400-6235\n`;
-  txt += `✉️  fabianretana20@gmail.com`;
+  txt+=`${sep}\n\n✅ Incluye 1–2 rondas de ajustes sin costo adicional.\n`;
+  txt+=`💳 Forma de pago: 50% anticipo · 50% contra entrega.\n`;
+  txt+=`📆 Cotización válida por 30 días.\n\n${sep2}\n`;
+  txt+=`Fabián Retana\n📞 +506 8400-6235\n✉️  fabianretana20@gmail.com`;
 
-  navigator.clipboard.writeText(txt).then(() => mostrarCopiado());
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.getElementById('copyBtn');
+    btn.textContent='¡Copiado!';
+    setTimeout(()=>btn.textContent='Copiar al portapapeles',2000);
+  }).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    const btn=document.getElementById('copyBtn');
+    btn.textContent='¡Copiado!';
+    setTimeout(()=>btn.textContent='Copiar al portapapeles',2000);
+  });
 }
 
 renderGrid();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
