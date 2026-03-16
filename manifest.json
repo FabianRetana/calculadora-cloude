@@ -1,0 +1,19 @@
+{
+  "name": "Cotizaciones Fabián Retana",
+  "short_name": "Cotizaciones",
+  "description": "Calculadora de cotizaciones para servicios audiovisuales y web",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#2a5cff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
